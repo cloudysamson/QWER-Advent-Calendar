@@ -151,7 +151,7 @@ const grid = document.getElementById("grid"), modal = document.getElementById("m
 let opened = {}, preview = false, tt;
 try { opened = JSON.parse(localStorage.getItem("qwer-advent") || "{}"); } catch (e) {}
 
-const isUnlocked = n => true; // alle Türchen sofort offen
+const isUnlocked = n => preview || new Date() >= new Date(YEAR, 11, n);
 function say(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 2200); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
